@@ -62,7 +62,7 @@ Once a UCD has been entered and submitted, a validation report is returned. It w
 
 = Integrated within another Java application
 
-_**Note:** the following part describes some library features by presenting partially its API. As an additional help, you can use the generated https://github.com/gmantele/ucidy/blob/master/uml/ari_ucd.jpg[UML diagram] and https://gmantele.github.io/ucdvalidator/[Javadoc]._
+_**Note:** the following part describes some library features by presenting partially its API. As an additional help, you can use the generated https://github.com/gmantele/ucidy/blob/master/uml/ari_ucidy.jpg[UML diagram] and https://gmantele.github.io/ucidy/[Javadoc]._
 
 Once the jar `ucidy_{version}.jar` is included in the classpath, you can use the following classes in function of your need:
 
