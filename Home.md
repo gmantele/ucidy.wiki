@@ -7,5 +7,5 @@ For the moment, there is only a documentation content with the following pages:
 
 Here are few complementary documentation resources:
 
-* [UML Diagram](https://github.com/gmantele/ucidy/blob/master/uml/ari_ucd.jpg)
-* [Javadoc](https://gmantele.github.io/ucdvalidator/)
+* [UML Diagram](https://github.com/gmantele/ucidy/blob/master/uml/ari_ucidy.jpg)
+* [Javadoc](https://gmantele.github.io/ucidy/)
