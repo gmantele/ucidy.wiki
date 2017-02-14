@@ -1,4 +1,4 @@
-_The below documentation has been written for the version 1.0Beta of the UCIDY library._
+_The below documentation has been written for the version 1.0 of the UCIDY library._
 
 = Introduction
 
@@ -31,11 +31,11 @@ For the moment, in its standalone version, a small interactive program lets vali
 
 == The command
 
-    java -jar ucidy_{version}_run.jar
+    java -jar ucidy-{version}_run.jar
 
 or
 
-   java -cp ucidy_{version}.jar ari.ucidy.UCDParser
+   java -cp ucidy-{version}.jar ari.ucidy.UCDParser
 
 == Output description
 
@@ -64,7 +64,7 @@ Once a UCD has been entered and submitted, a validation report is returned. It w
 
 _**Note:** the following part describes some library features by presenting partially its API. As an additional help, you can use the generated https://github.com/gmantele/ucidy/blob/master/uml/ari_ucidy.jpg[UML diagram] and https://gmantele.github.io/ucidy/[Javadoc]._
 
-Once the jar `ucidy_{version}.jar` is included in the classpath, you can use the following classes in function of your need:
+Once the jar `ucidy-{version}.jar` is included in the classpath, you can use the following classes in function of your need:
 
 1. <<ucdparser,To parse a UCD>>: `UCDParser`
 2. <<ucdwordlist,To manage the list of all known UCD words and/or to search for UCD words>>: `UCDWordList`
