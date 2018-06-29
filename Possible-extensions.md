@@ -10,5 +10,5 @@
     - to build UCDs
     - to validate UCDs
 
-* Connection with the (http://cdsweb.u-strasbg.fr/UCD/tools.htx)[CDS services about UCDs]
+* Connection with the [CDS services about UCDs](http://cdsweb.u-strasbg.fr/UCD/tools.htx)
     - to have a "physical quantity human description" to a UCD conversion
