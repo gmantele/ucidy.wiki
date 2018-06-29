@@ -1,4 +1,4 @@
-_The below documentation has been written for the version 1.0 of the UCIDY library._
+_The below documentation has been written for the version 1.1 of the UCIDY library._
 
 = Introduction
 
@@ -31,7 +31,7 @@ For the moment, in its standalone version, a small interactive program lets vali
 
 == The command
 
-    java -jar ucidy-{version}_run.jar
+    java -jar ucidy-{version}.jar
 
 or
 
@@ -55,7 +55,9 @@ Once a UCD has been entered and submitted, a validation report is returned. It w
 
 | **`REASON`**                 |                 | list of all issues preventing your UCD to be _fully valid_ ; in brief, a list of errors.
 
-| **`CORRECTION SUGGESTION`**  |                 | It suggests a valid UCD from the given one after some automatic corrections to the errors listed above. _**WARNING!** This is only an automatic suggestion. Before any hasty copy/paste, it should be carefully checked by a human to ensure that the original meaning of the UCD is kept._
+| **`CORRECTION SUGGESTION`**  |                 | It suggests a valid UCD from the given one after some automatic corrections to the errors listed above (e.g. re-order words in function of their syntax code, replace by the closest match in case of typo, suggestion a replacement for deprecated words, ...)
+
+_**WARNING!** This is only an automatic suggestion. Before any hasty copy/paste, it should be carefully checked by a human to ensure that the original meaning of the UCD is kept._
 
 | **`ADVICE for improvement of your UCD`** |     | These are just hints/advice aiming to improve the readability or precision of your UCD.
 |=====================================================================================================================
@@ -68,13 +70,18 @@ Once the jar `ucidy-{version}.jar` is included in the classpath, you can use the
 
 1. <<ucdparser,To parse a UCD>>: `UCDParser`
 2. <<ucdwordlist,To manage the list of all known UCD words and/or to search for UCD words>>: `UCDWordList`
+3. <<deprecateducdwordlist,To manage the list of all deprecated UCD words>>: `DeprecatedUCDWordList`
 
 == `UCDParser`
 
 === Static function
 
 The function you will use most of the time is the static function `parseUCD(String): UCD`.
-Since it is a static function, you do need to create any instance of `UCDParser` and it is already able to resolve any UCD1+ word validated by the IVOA.
+Since it is a static function, you do need to create any instance of `UCDParser` and it is already able to resolve any UCD1+ word validated by the IVOA and to detect deprecated UCD1+ words.
+
+The list of _UCD1+ words validated by the IVOA_ is loaded from the resource file: `ucd1p-words.txt`. This file is provided by the CDS at http://cdsweb.u-strasbg.fr/UCD/ucd1p-words.txt.
+
+The list of _deprecated UCD1+ words_ is loaded from the resource file: `ucd1p-deprecated.txt`. This file is also provided by the CDS at http://cdsweb.u-strasbg.fr/UCD/ucd1p-deprecated.txt.
 
 === The class `UCD`
 
@@ -133,3 +140,16 @@ This function is a permissive version of `get(String...): UCDWord`. Indeed, the 
 
 `search(String): Set<UCDWord>`::
 **Not yet implemented!** This function lets search UCD words using their description thanks to the keywords given in parameter.
+
+== `DeprecatedUCDWordList`
+
+This class extends UCDWordList. On the contrary to UCDWordList, this list is aimed to contain only deprecated UCD words.
+
+These words are valid, but can never be recognised or recommended. They may have no syntax code and no description, but they must have a `suggestedReplacement`. This value is the UCD substring to substitute the deprecated UCD word with. _The function `add(UCDWord): boolean` has been overwritten in order to ensure these conditions._
+
+The functions `addAll(File): int`, `addAll(File, boolean): int`, `addAll(InputStream, boolean): int` or `addAll(Reader, boolean): int` have been modified so that adapting the input parsing to the format of `ucd1p-deprecated.txt`. In this file, lines can be either a comment (i.e. starting with #) or 2 strings separated by a space:
+
+1. the deprecated UCD word _(it must have a valid syntax)_
+2. the UCD substring replacing the deprecated word _(all words of this substring must be recognised)_
+
+In order to ensure the _recognised_ status of all words in the UCD substrings, this class must be created with an instance of UCDWordList containing recognised words (so, not an instance of DeprecatedUCDWordList).
