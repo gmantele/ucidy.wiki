@@ -118,7 +118,7 @@ Parse a Pipe Separated-Value file following the same columns as the list provide
 `remove(String): UCDWord`::
 Search for the given UCD word (case insensitive and namespace ignored) and remove it. The removed word is returned or `null` if none can be found.
 
-`clear()``::
+`clear()`::
 Remove all UCD words of the list.
 
 === Searching for words
@@ -143,7 +143,7 @@ This function is a permissive version of `get(String...): UCDWord`. Indeed, the 
 
 == `DeprecatedUCDWordList`
 
-This class extends UCDWordList. On the contrary to UCDWordList, this list is aimed to contain only deprecated UCD words.
+This class extends UCDWordList. On the contrary to UCDWordList, this list aims to contain only deprecated UCD words.
 
 These words are valid, but can never be recognised or recommended. They may have no syntax code and no description, but they must have a `suggestedReplacement`. This value is the UCD substring to substitute the deprecated UCD word with. _The function `add(UCDWord): boolean` has been overwritten in order to ensure these conditions._
 
